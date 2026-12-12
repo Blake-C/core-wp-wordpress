@@ -7,6 +7,22 @@ Image tags follow the pattern `php{PHP_VERSION}-{MAJOR}.{MINOR}.{PATCH}`.
 
 ## [Unreleased]
 
+## [php8.4-1.2.4] - 2026-12-12
+
+### Security
+- Rebuilt on the `wordpress:php8.4-fpm-alpine` base, which now ships PHP 8.4.28 on Alpine 3.25.0 with WordPress 7.2. XDebug stays at 3.5.3, and the Dockerfile is unchanged. [PHP 8.4.28](https://www.php.net/ChangeLog-8.php#8.4.28) fixes 14 CVEs, and these include:
+  - PHP-FPM request smuggling through an unread request body (CVE-2026-129289)
+  - a PHP-FPM epoll use-after-free that can lead to local privilege escalation (CVE-2026-129291)
+  - an XSS in the PHP-FPM status page (CVE-2026-129292)
+  - three session bugs, two of which can lead to remote code execution (CVE-2026-126714, CVE-2026-115560, CVE-2026-129481)
+- WordPress 7.2 contains the security fixes from [WordPress 7.1.4](https://wordpress.org/news/2026/10/wordpress-7-1-4/) and [WordPress 7.1.5](https://wordpress.org/news/2026/11/wordpress-7-1-5-release/). The 7.1.5 fixes include an unauthenticated privilege escalation through Template Part block attributes that can lead to remote code execution, and two SQL injections.
+
+### Changed
+- Updated the pinned actions in the publish workflow (`.github/workflows/docker-publish.yml`):
+  - `docker/setup-buildx-action` v4.3.0 to v4.4.1
+  - `docker/login-action` v4.6.0 to v4.8.0
+  - `docker/build-push-action` v7.3.0 to v7.4.0
+
 ## [php8.4-1.2.3] - 2026-10-21
 
 ### Security
