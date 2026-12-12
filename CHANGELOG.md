@@ -7,6 +7,9 @@ Image tags follow the pattern `php{PHP_VERSION}-{MAJOR}.{MINOR}.{PATCH}`.
 
 ## [Unreleased]
 
+### Changed
+- The publish workflow runs only on a `php*` tag push, and that one build publishes `php8.4-X.Y.Z`, `php8.4-latest`, and `latest`. A push to `main` started a second build that also published `latest`, so `latest` ended up with a different digest from the versioned tags whenever the `main` run finished last. The workflow now sets `flavor: latest=false`, because `latest=auto` adds `latest` to every `type=match` tag, and it adds `latest` through a `type=raw` rule that applies only to `php*` tag refs (`.github/workflows/docker-publish.yml`, `README.md`).
+
 ## [php8.4-1.2.4] - 2026-12-12
 
 ### Security

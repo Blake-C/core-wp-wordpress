@@ -1,9 +1,8 @@
 name: Build and Publish Docker Image
 
+# Only a release tag publishes, so one build carries all three tags. A manual run has to be started on a php* tag.
 on:
     push:
-        branches:
-            - main
         tags:
             - 'php*'
     workflow_dispatch:
@@ -33,12 +32,13 @@ jobs:
               uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
               with:
                   images: digitalblake/core-wp-wordpress
+                  # latest=auto would also add latest to every type=match tag, so latest is set explicitly below.
+                  flavor: |
+                      latest=false
                   tags: |
-                      # Tag push: php8.4-1.2.3 → publish that exact tag + php8.4-latest
                       type=match,pattern=php(\d+\.\d+)-(.+),group=0
                       type=match,pattern=php(\d+\.\d+)-(.+),suffix=-latest,group=1,prefix=php
-                      # main branch push → latest
-                      type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+                      type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/php') }}
 
             - name: Build and push
               uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0

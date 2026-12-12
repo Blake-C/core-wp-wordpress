@@ -48,7 +48,7 @@ git tag php8.4-X.Y.Z
 git push origin main php8.4-X.Y.Z
 ```
 
-The GitHub Actions workflow publishes `latest` on a push to `main`, and it publishes `php8.4-X.Y.Z` and `php8.4-latest` on a tag push. Pushing `main` without the tag moves `latest` and leaves `php8.4-latest` on the previous build, so always push both together.
+The GitHub Actions workflow runs only on a `php*` tag push, and that one build publishes `php8.4-X.Y.Z`, `php8.4-latest`, and `latest`, so all three tags share one digest. A push to `main` without a tag publishes nothing. To rerun the workflow by hand, start it on the release tag, because a run started on a branch has no tags to publish.
 
 ## Rebuilding for security patches (patch release)
 
